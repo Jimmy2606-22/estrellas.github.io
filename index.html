@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estrellas Fugaces </title>
+<style>
+    /* --- Reset básico --- */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        height: 100vh;
+        background: radial-gradient(ellipse at bottom, #0d1b2a, #000);
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+        cursor: pointer;
+    }
+
+    /* --- Estrellas de fondo --- */
+    .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: twinkle 2s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 0.2; }
+    }
+
+    /* --- Estrella fugaz --- */
+    .shooting-star {
+        position: absolute;
+        width: 3px;
+        height: 100px;
+        background: linear-gradient(white, transparent);
+        transform: rotate(45deg);
+        opacity: 0;
+        animation: shoot 1s ease-out forwards;
+    }
+
+    @keyframes shoot {
+        0% {
+            opacity: 1;
+            transform: translate(0, 0) rotate(45deg);
+        }
+        100% {
+            opacity: 0;
+            transform: translate(-500px, 500px) rotate(45deg);
+        }
+    }
+
+    /* --- Mensaje --- */
+    .message {
+        position: absolute;
+        color: #fff;
+        font-size: 1.2rem;
+        text-shadow: 0 0 10px #fff, 0 0 20px #ff8, 0 0 30px #f0f;
+        opacity: 0;
+        animation: fadeInOut 3s ease-in-out forwards;
+    }
+
+    @keyframes fadeInOut {
+        0% { opacity: 0; transform: translateY(20px); }
+        30% { opacity: 1; transform: translateY(0); }
+        70% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-20px); }
+    }
+
+    /* --- Música --- */
+    audio {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<!-- Música suave -->
+<audio id="bg-music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/04/18/audio_ae1b89b63e.mp3?filename=romantic-piano-145050.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const body = document.body;
+    const music = document.getElementById("bg-music");
+
+    // Crear estrellas de fondo
+    function createStars(num) {
+        for (let i = 0; i < num; i++) {
+            let star = document.createElement("div");
+            star.classList.add("star");
+            let size = Math.random() * 2 + 1;
+            star.style.width = size + "px";
+            star.style.height = size + "px";
+            star.style.top = Math.random() * window.innerHeight + "px";
+            star.style.left = Math.random() * window.innerWidth + "px";
+            star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+            body.appendChild(star);
+        }
+    }
+
+    // Crear estrella fugaz
+    function createShootingStar(x, y) {
+        let star = document.createElement("div");
+        star.classList.add("shooting-star");
+        star.style.left = x + "px";
+        star.style.top = y + "px";
+        body.appendChild(star);
+
+        setTimeout(() => star.remove(), 1000);
+    }
+
+    // Crear mensaje
+    function createMessage(x, y, text) {
+        let msg = document.createElement("div");
+        msg.classList.add("message");
+        msg.innerText = text;
+        msg.style.left = (x + 20) + "px";
+        msg.style.top = (y - 20) + "px";
+        body.appendChild(msg);
+
+        setTimeout(() => msg.remove(), 3000);
+    }
+
+    // Mensajes románticos
+    const messages = [
+        "Que siempre estés a mi lado 💕",
+        "Eres mi estrella favorita 🌟",
+        "Te amo más que a las estrellas ✨",
+        "Mi deseo eres tú ❤️",
+        "Cada día brillas más en mi cielo 💫",
+        "Tu sonrisa ilumina mi universo 🌌",
+        "Entre millones de estrellas, elegí brillar por ti ✨",
+        "Eres mi luz en la oscuridad 🌟",
+        "Mi cielo está completo contigo ❤️",
+        "Eres la constelación que guía mi vida 💫",
+        "Contigo, cada noche es mágica 💖",
+        "Mi corazón orbita alrededor del tuyo 💖",
+        "Mi amor por ti es más grande que el infinito ♾️",
+        "Eres el sol que calienta mi alma ☀️",
+        "Tus ojos son dos estrellas fugaces que me hipnotizan 💕",
+        "Cada latido mío dice tu nombre 💓",
+        "Eres mi poema favorito escrito en el cielo 📝✨",
+        "Me pierdo en tu galaxia sin querer volver 🚀",
+        "Eres el milagro que soñé encontrar 🌠",
+        "Mi destino eres tú, siempre lo supe 💍",
+        "Tu amor es mi brújula en la vida 🧭❤️",
+        "Si pudiera pedir un deseo, siempre serías tú 💫",
+        "Eres el brillo que le da vida a mi noche 🌌",
+    ];
+
+    // Evento de clic
+    body.addEventListener("click", (e) => {
+        if (music.paused) music.play();
+
+        createShootingStar(e.clientX, e.clientY);
+        let randomMessage = messages[Math.floor(Math.random() * messages.length)];
+        createMessage(e.clientX, e.clientY, randomMessage);
+    });
+
+    // Iniciar estrellas de fondo
+    createStars(100);
+</script>
+</body>
+</html>
